@@ -1,0 +1,55 @@
+name: Deploy
+
+# 推送到 main 自动部署；也可在 Actions 页面手动触发（workflow_dispatch）
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+# 使用仓库 Secrets：SERVER_HOST / SERVER_USER / SSH_PRIVATE_KEY，可选 SSH_PORT（默认 22），
+# 命名与 RustyTube-web、rtp-stream-analyzer 保持一致。
+# 注意：Secrets 是按仓库隔离的，本仓库也需要配置同一套。
+jobs:
+  deploy:
+    name: Deploy to server
+    runs-on: ubuntu-latest
+    env:
+      SERVER_HOST: ${{ secrets.SERVER_HOST }}
+      SERVER_USER: ${{ secrets.SERVER_USER }}
+      SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+      REMOTE_PATH: /opt/fsloganalyzer-web # Nginx root，需与 deploy/nginx.conf 的 root 一致
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up SSH key
+        run: |
+          if [ -z "$SERVER_HOST" ] || [ -z "$SERVER_USER" ]; then
+            echo "::error::缺少 SERVER_HOST / SERVER_USER，请在本仓库 Settings -> Secrets and variables -> Actions 里配置"
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" -H "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      # 纯静态站点，直接同步整个目录
+      - name: Sync files
+        run: |
+          rsync -az --delete \
+            --exclude '.git/' \
+            --exclude '.github/' \
+            --exclude 'deploy/' \
+            --exclude 'README.md' \
+            --exclude '.DS_Store' \
+            -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT -o BatchMode=yes" \
+            ./ "$SERVER_USER@$SERVER_HOST":$REMOTE_PATH/
+
+      - name: Verify
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o BatchMode=yes \
+            "$SERVER_USER@$SERVER_HOST" \
+            "test -f $REMOTE_PATH/index.html && echo '✅ 部署完成：index.html 已同步'"

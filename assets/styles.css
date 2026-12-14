@@ -1,0 +1,261 @@
+:root {
+  --bg: #0d1117;
+  --bg-alt: #10161f;
+  --card: #161d28;
+  --border: #263042;
+  --text: #e6edf3;
+  --text-dim: #8b98a9;
+  --accent: #4f8ef7;
+  --accent-strong: #2f6fe0;
+  --green: #3fb27f;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+code {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.hidden { display: none !important; }
+
+/* ── 导航 ─────────────────────────────── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(13, 17, 23, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--text);
+}
+.brand:hover { text-decoration: none; }
+.brand-icon { width: 26px; height: 26px; }
+.nav-links { display: flex; gap: 26px; font-size: 14.5px; }
+.nav-links a { color: var(--text-dim); }
+.nav-links a:hover { color: var(--text); text-decoration: none; }
+
+/* ── Hero ─────────────────────────────── */
+.hero {
+  padding: 90px 0 70px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse 80% 60% at 50% -10%,
+    rgba(79, 142, 247, 0.16),
+    transparent
+  );
+}
+.hero-icon { width: 88px; height: 88px; border-radius: 20px; margin-bottom: 22px; }
+.hero h1 { font-size: 44px; letter-spacing: -0.02em; margin-bottom: 12px; }
+.hero-sub { font-size: 20px; color: var(--text); font-weight: 500; margin-bottom: 14px; }
+.hero-desc { max-width: 620px; margin: 0 auto 30px; color: var(--text-dim); font-size: 15.5px; }
+
+.hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.hero-version { margin-top: 18px; font-size: 13px; color: var(--text-dim); }
+
+/* ── 按钮 ─────────────────────────────── */
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--accent-strong); }
+.btn-ghost {
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: transparent;
+}
+.btn-ghost:hover { border-color: var(--accent); }
+
+/* ── 区块 ─────────────────────────────── */
+.section { padding: 70px 0; }
+.section-alt { background: var(--bg-alt); }
+.section-title { font-size: 30px; text-align: center; margin-bottom: 10px; letter-spacing: -0.01em; }
+.section-desc { text-align: center; color: var(--text-dim); margin-bottom: 36px; }
+
+/* ── 功能卡片 ─────────────────────────── */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+  margin-top: 40px;
+}
+.feature-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 22px;
+  transition: border-color 0.15s ease;
+}
+.feature-card:hover { border-color: #3a4863; }
+.feature-emoji { font-size: 26px; margin-bottom: 12px; }
+.feature-card h3 { font-size: 16.5px; margin-bottom: 8px; }
+.feature-card p { color: var(--text-dim); font-size: 14px; }
+
+/* ── 下载面板 ─────────────────────────── */
+.download-panel {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.loading, .download-error { text-align: center; color: var(--text-dim); padding: 40px 0; }
+.download-error .btn { margin-top: 16px; }
+
+.release-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.release-tag {
+  background: rgba(63, 178, 127, 0.14);
+  color: var(--green);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+.release-date { color: var(--text-dim); font-size: 13.5px; }
+
+.asset-list { display: flex; flex-direction: column; gap: 10px; }
+
+.asset {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  transition: border-color 0.15s ease;
+}
+.asset:hover { border-color: #3a4863; }
+.asset.recommended { border-color: var(--accent); }
+
+.asset-platform { font-size: 20px; }
+.asset-info { flex: 1; min-width: 0; }
+.asset-name { font-weight: 600; font-size: 14.5px; word-break: break-all; }
+.asset-meta { color: var(--text-dim); font-size: 12.5px; margin-top: 2px; }
+.asset-badge {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 1px 9px;
+}
+.asset .btn { flex-shrink: 0; padding: 8px 18px; font-size: 14px; }
+
+.release-notes {
+  margin-top: 22px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+.release-notes summary { cursor: pointer; font-weight: 600; color: var(--text); }
+.release-notes-body { margin-top: 12px; color: var(--text-dim); font-size: 14px; }
+.release-notes-body h3 { color: var(--text); font-size: 15px; margin: 14px 0 6px; }
+.release-notes-body h3:first-child { margin-top: 0; }
+.release-notes-body ul { padding-left: 20px; }
+.release-notes-body li { margin: 4px 0; }
+
+.more-releases { margin-top: 18px; text-align: center; color: var(--text-dim); font-size: 14px; }
+
+/* ── macOS 未公证安装提示 ─────────────── */
+.mac-note {
+  margin-top: 16px;
+  background: rgba(247, 181, 56, 0.08);
+  border: 1px solid rgba(247, 181, 56, 0.35);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  font-size: 13.5px;
+  color: var(--text-dim);
+}
+.mac-note p { margin: 0 0 8px; }
+.mac-note-title { color: #f7b538; font-weight: 700; }
+.mac-note-cmd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+.mac-note-cmd code {
+  flex: 1;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.35);
+  overflow-x: auto;
+}
+.mac-note-cmd button {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.mac-note-cmd button:hover { border-color: var(--accent); }
+.mac-note-alt { margin-bottom: 0 !important; }
+
+/* ── 页脚 ─────────────────────────────── */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 13.5px;
+}
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 34px; }
+  .hero-sub { font-size: 17px; }
+  .asset { flex-wrap: wrap; }
+  .asset .btn { width: 100%; text-align: center; }
+}

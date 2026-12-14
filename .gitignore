@@ -1,0 +1,52 @@
+# ============================================
+# 需要上传到 GitHub 的（不要加入忽略）：
+#   - index.html
+#   - assets/          (app.js / styles.css / icon.svg / icon.png)
+#   - deploy/nginx.conf
+#   - .github/workflows/deploy.yml
+#   - README.md
+#   - .gitignore
+# ============================================
+
+# ---------- macOS 系统文件 ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+
+# ---------- 编辑器 / IDE ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.sublime-workspace
+.sublime-project
+
+# ---------- 依赖与构建产物（如果以后引入构建流程） ----------
+node_modules/
+dist/
+build/
+.cache/
+.parcel-cache/
+
+# ---------- 日志与临时文件 ----------
+*.log
+npm-debug.log*
+yarn-error.log*
+tmp/
+temp/
+
+# ---------- 本地环境与密钥（严禁上传） ----------
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# ---------- 备份文件 ----------
+*.bak
+*.orig

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FSLogAnalyzer — FreeSWITCH 日志分析工具</title>
+  <meta name="description" content="基于 FreeSWITCH 日志的坐席/队列呼叫分析桌面工具。自动重建通话、分析振铃接听序列、解码主叫设备信息。" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="assets/styles.css?v=1.0.1" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/icon.png" alt="FSLogAnalyzer 图标" class="brand-icon" />
+        <span>FSLogAnalyzer</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">功能</a>
+        <a href="#download">下载</a>
+        <a href="https://github.com/mugbya/FSLogAnalyzer" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <img src="assets/icon.png" alt="FSLogAnalyzer 图标" class="hero-icon" />
+        <h1>FSLogAnalyzer</h1>
+        <p class="hero-sub">基于 FreeSWITCH 日志的坐席 / 队列呼叫分析桌面工具</p>
+        <p class="hero-desc">
+          导入 FreeSWITCH 日志，自动重建每一通电话：进队列、多坐席振铃抢接、谁接听、谁没抢到、是否被放弃，一目了然。
+        </p>
+        <div class="hero-actions" id="hero-actions">
+          <a class="btn btn-primary" href="#download" id="hero-download">下载最新版本</a>
+          <a class="btn btn-ghost" href="https://github.com/mugbya/FSLogAnalyzer/releases" target="_blank" rel="noopener">全部 Releases</a>
+        </div>
+        <p class="hero-version" id="hero-version">正在获取最新版本…</p>
+      </div>
+    </section>
+
+    <!-- 功能 -->
+    <section class="section" id="features">
+      <div class="container">
+        <h2 class="section-title">核心功能</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-emoji">🧭</div>
+            <h3>呼叫模式识别</h3>
+            <p>自动区分呼叫中心模式（进队列、多坐席振铃抢接）与点对点直拨（<code>bridge user/…</code>）。</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-emoji">📞</div>
+            <h3>振铃 / 接听分析</h3>
+            <p>每通电话的振铃坐席序列、谁接听、谁未抢到（如「被其他坐席抢先」）、是否被放弃或退出队列、挂机原因。</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-emoji">🔎</div>
+            <h3>主叫设备信息</h3>
+            <p>主叫设备编号 + 解码后的设备名称 / 类型 / 线路 / 站点（来自 <code>X-ExtraParam</code> base64 JSON）。</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-emoji">📊</div>
+            <h3>查询与导出</h3>
+            <p>按主叫设备编号、被叫、队列、呼叫模式、时间范围筛选，结果可导出 CSV。</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-emoji">⏱️</div>
+            <h3>动态变化</h3>
+            <p>队列成员随时间的时间段变化（<code>+X -Y</code> 标注）、坐席状态时间线（Available / On Break / Logged Out）。</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-emoji">🖥️</div>
+            <h3>本地运行，数据不出机器</h3>
+            <p>基于 Tauri 2 构建的桌面应用，日志分析与查询全部在本机完成，不上传任何数据。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 下载 -->
+    <section class="section section-alt" id="download">
+      <div class="container">
+        <h2 class="section-title">下载</h2>
+        <p class="section-desc" id="download-desc">
+          所有安装包均通过 GitHub Releases 分发，下载即为最新正式版本。
+        </p>
+
+        <div class="download-panel" id="download-panel">
+          <div class="loading" id="download-loading">正在从 GitHub 获取最新版本信息…</div>
+          <div class="download-error hidden" id="download-error">
+            <p>未能加载版本信息（可能是 GitHub API 访问受限或网络问题）。</p>
+            <a class="btn btn-primary" href="https://github.com/mugbya/FSLogAnalyzer/releases/latest" target="_blank" rel="noopener">
+              前往 GitHub Releases 页面下载 →
+            </a>
+          </div>
+          <div class="download-content hidden" id="download-content">
+            <div class="release-head">
+              <span class="release-tag" id="release-tag">v?</span>
+              <span class="release-date" id="release-date"></span>
+            </div>
+            <div class="asset-list" id="asset-list"><!-- JS 渲染 --></div>
+            <div class="mac-note hidden" id="mac-note">
+              <p class="mac-note-title">macOS 安装完成后需执行一条命令</p>
+              <p>安装包暂未做 Apple 公证，直接打开可能提示「已损坏，无法打开」或「无法验证开发者」。安装完成后，在「终端」执行以下命令并输入开机密码，然后再打开应用：</p>
+              <div class="mac-note-cmd">
+                <code id="mac-note-command">sudo xattr -cr /Applications/FSLogAnalyzer.app</code>
+                <button type="button" id="mac-note-copy">复制</button>
+              </div>
+              <p class="mac-note-alt">也可以在「系统设置 → 隐私与安全性」里点击「仍要打开」。这条命令只需在每次安装或更新后执行一次。</p>
+            </div>
+            <details class="release-notes" id="release-notes-wrap">
+              <summary>更新日志</summary>
+              <div class="release-notes-body" id="release-notes"></div>
+            </details>
+            <p class="more-releases">
+              需要 Windows / Linux 版本或历史版本？<a
+                href="https://github.com/mugbya/FSLogAnalyzer/releases" target="_blank" rel="noopener">查看全部 Releases →</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>FSLogAnalyzer · <a href="https://github.com/mugbya/FSLogAnalyzer" target="_blank" rel="noopener">GitHub</a> · 基于 Tauri 2 构建</p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js?v=1.0.1"></script>
+</body>
+</html>
