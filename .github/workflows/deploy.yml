@@ -21,7 +21,7 @@ jobs:
       SERVER_HOST: ${{ secrets.SERVER_HOST }}
       SERVER_USER: ${{ secrets.SERVER_USER }}
       SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
-      REMOTE_PATH: /opt/fsloganalyzer-web # Nginx root，需与 deploy/nginx.conf 的 root 一致
+      REMOTE_PATH: /opt/fsloganalyzer-web # Nginx root，需与 deploy/fsloganalyzer-web.conf 的 root 一致
     steps:
       - uses: actions/checkout@v4
 

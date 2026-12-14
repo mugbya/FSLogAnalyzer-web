@@ -53,10 +53,10 @@ python3 -m http.server 8080
 sudo mkdir -p /opt/fsloganalyzer-web /etc/nginx/ssl
 sudo chown $(whoami) /opt/fsloganalyzer-web
 # nginx：先启用 80 块用 HTTP 跑起来，证书签好后再启用 443 块
-sudo cp deploy/nginx.conf /etc/nginx/conf.d/fsloganalyzer.conf
+sudo cp deploy/fsloganalyzer-web.conf /etc/nginx/conf.d/fsloganalyzer-web.conf
 ```
 
-`deploy/nginx.conf` 中的 HTTP(80) 块可直接对外服务，HTTPS(443) 块默认注释，
+`deploy/fsloganalyzer-web.conf` 中的 HTTP(80) 块可直接对外服务，HTTPS(443) 块默认注释，
 按文件头注释用 acme.sh 签发证书后启用，两种方式都支持。
 
 ## 修改仓库地址
