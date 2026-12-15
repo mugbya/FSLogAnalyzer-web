@@ -1,14 +1,19 @@
 /**
  * FSLogAnalyzer 下载页数据加载
  *
- * 数据来源：GitHub Releases API（匿名、支持 CORS）。
- * API 失败（限流 / 网络问题）时降级为引导用户前往 GitHub Releases 页面。
+ * 数据来源（并发请求、取版本号更高的结果）：
+ * - GitHub Releases API（匿名、支持 CORS，带完整更新日志）
+ * - 同源 `releases.json` 快照（由 scripts/sync-releases.mjs 定时从最新 Release 生成）
+ *
+ * API 常因匿名限流（60 次/小时按出口 IP）返回 403——公共 IP 很容易被刷爆，
+ * 此时立刻用同源清单，不等超时；两边都失败才降级为「前往 GitHub Releases」。
  */
 (function () {
   "use strict";
 
   const REPO = "mugbya/FSLogAnalyzer";
   const API_URL = `https://api.github.com/repos/${REPO}/releases/latest`;
+  const MANIFEST_URL = "releases.json";
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
   const LATEST_URL = `${RELEASES_URL}/latest`;
 
@@ -185,19 +190,80 @@
     });
   }
 
+  // ── 数据来源 ────────────────────────────────
+  // 版本号逐段数字比较：v1.0.4 vs 1.0.10 → 后者更新
+  function versionKey(tag) {
+    return String(tag || "").match(/\d+/g)?.map(Number) || [];
+  }
+
+  function isNewer(candidate, current) {
+    const a = versionKey(candidate && candidate.tag_name);
+    const b = versionKey(current && current.tag_name);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const diff = (a[i] || 0) - (b[i] || 0);
+      if (diff) return diff > 0;
+    }
+    return false;
+  }
+
+  // 把同源清单转成与 GitHub API 返回同构的 release 对象
+  function manifestToRelease(data) {
+    if (!data || !Array.isArray(data.files) || !data.files.length) return null;
+    return {
+      tag_name: data.tag || data.version || "",
+      published_at: data.releaseDate || "",
+      body: data.notes || "",
+      assets: data.files.map((f) => ({
+        name: f.name,
+        size: f.size,
+        updated_at: f.date,
+        browser_download_url: f.url,
+        state: "uploaded",
+      })),
+    };
+  }
+
+  async function fetchFromApi() {
+    const res = await fetch(API_URL, {
+      headers: { Accept: "application/vnd.github+json" },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const release = await res.json();
+    if (release.draft || (release.assets || []).length === 0) {
+      throw new Error("no published assets");
+    }
+    return release;
+  }
+
+  async function fetchFromManifest() {
+    const res = await fetch(MANIFEST_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const release = manifestToRelease(await res.json());
+    if (!release) throw new Error("manifest is empty");
+    return release;
+  }
+
+  async function loadRelease() {
+    // 并发请求：API 一 403 立刻用清单，不会先干等超时
+    const [api, manifest] = await Promise.allSettled([
+      fetchFromApi(),
+      fetchFromManifest(),
+    ]);
+    const ok = [];
+    if (api.status === "fulfilled") ok.push(api.value);
+    else console.warn("[FSLogAnalyzer] GitHub API 不可用，改用同源清单：", api.reason);
+    if (manifest.status === "fulfilled") ok.push(manifest.value);
+    else console.warn("[FSLogAnalyzer] 同源清单不可用：", manifest.reason);
+    if (!ok.length) throw new Error("all release sources failed");
+    // API 排在前面：版本相同时保留它的更新日志
+    return ok.reduce((best, cur) => (isNewer(cur, best) ? cur : best));
+  }
+
   // ── 主流程 ──────────────────────────────────
   async function init() {
     wireCopyButton();
     try {
-      const res = await fetch(API_URL, {
-        headers: { Accept: "application/vnd.github+json" },
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const release = await res.json();
-      if (release.draft || (release.assets || []).length === 0) {
-        throw new Error("no published assets");
-      }
-      renderRelease(release);
+      renderRelease(await loadRelease());
     } catch (err) {
       console.warn("[FSLogAnalyzer] 加载 release 信息失败：", err);
       renderError();

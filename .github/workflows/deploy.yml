@@ -43,6 +43,7 @@ jobs:
             --exclude '.git/' \
             --exclude '.github/' \
             --exclude 'deploy/' \
+            --exclude 'scripts/' \
             --exclude 'README.md' \
             --exclude '.DS_Store' \
             -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT -o BatchMode=yes" \
