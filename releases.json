@@ -1,7 +1,7 @@
 {
   "tag": "v1.0.4",
   "releaseDate": "2026-12-15",
-  "notes": "包含体验改进与问题修复，更新后请重启应用。",
+  "notes": "",
   "files": [
     {
       "name": "FSLogAnalyzer_1.0.4_aarch64.dmg",
@@ -10,15 +10,15 @@
       "date": "2026-12-15"
     },
     {
-      "name": "FSLogAnalyzer_1.0.4_x64-setup.exe",
-      "url": "https://github.com/mugbya/FSLogAnalyzer/releases/download/v1.0.4/FSLogAnalyzer_1.0.4_x64-setup.exe",
-      "size": 4448386,
-      "date": "2026-12-15"
-    },
-    {
       "name": "FSLogAnalyzer_1.0.4_x64.dmg",
       "url": "https://github.com/mugbya/FSLogAnalyzer/releases/download/v1.0.4/FSLogAnalyzer_1.0.4_x64.dmg",
       "size": 6074549,
+      "date": "2026-12-15"
+    },
+    {
+      "name": "FSLogAnalyzer_1.0.4_x64-setup.exe",
+      "url": "https://github.com/mugbya/FSLogAnalyzer/releases/download/v1.0.4/FSLogAnalyzer_1.0.4_x64-setup.exe",
+      "size": 4448386,
       "date": "2026-12-15"
     }
   ]
